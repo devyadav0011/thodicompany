@@ -5,6 +5,7 @@
   "outputDirectory": "public",
   "buildCommand": "npm run build",
   "rewrites": [
+    {"source": "/", "destination": "/api/entry?__thodi_route=__home"},
     {"source": "/:path*", "destination": "/api/entry?__thodi_route=:path*"}
   ]
 }

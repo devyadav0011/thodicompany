@@ -4,7 +4,7 @@ import {attachDatabasePool,waitUntil} from '@vercel/functions';
 import worker from '../dist/server/index.js';
 import {createPostgresDb,initializePostgres} from '../postgres/adapter.mjs';
 
-const databaseUrl=[process.env.DATABASE_URL_POOLED,process.env.DATABASE_URL,process.env.POSTGRES_URL].find(value=>/^postgres(?:ql)?:\/\//.test(value??''));
+const databaseUrl=[process.env.DATABASE_URL,process.env.POSTGRES_URL,process.env.DATABASE_URL_POOLED].find(value=>/^postgres(?:ql)?:\/\//.test(value??''));
 const pool=databaseUrl?new pg.Pool({
   connectionString:databaseUrl,
   max:4,
@@ -32,7 +32,7 @@ export function requestUrl(path, host, protocol='https'){
   if(url.pathname==='/api/entry'){
     const route=url.searchParams.getAll('__thodi_route').at(-1);
     if(route===undefined||route.startsWith('/')||route.includes('\\')||route.includes('\0'))throw new Error('Invalid route');
-    url.pathname='/'+route;
+    url.pathname=route==='__home'?'/':'/'+route;
   }
   url.searchParams.delete('__thodi_route');
   return url;
@@ -45,7 +45,10 @@ export default async function handler(request,response){
       let ready=false;
       if(pool){
         try{await initializePostgres(pool);await pool.query('SELECT 1');ready=true}
-        catch(e){console.error('Postgres readiness issue',e.code||e.name)}
+        catch(e){
+          const reason=String(e.message??'').replace(/(?:postgres(?:ql)?|prisma\+postgres):\/\/[^\s]+/gi,'[connection URL]').replace(/(password|token|api[_-]?key|user(?:name)?)\s*[=:]\s*[^\s,;]+/gi,'$1=[redacted]').slice(0,220);
+          console.error('Postgres readiness issue',e.code||e.name,reason);
+        }
       }
       response.writeHead(ready?200:503,{'content-type':'application/json','cache-control':'no-store','x-robots-tag':'noindex, nofollow'});
       response.end(request.method==='HEAD'?undefined:JSON.stringify({status:ready?'ok':'unavailable'}));return;
