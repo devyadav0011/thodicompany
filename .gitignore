@@ -1,0 +1,8 @@
+dist/
+
+# Deployment metadata and local secrets
+.openai/hosting.json
+.env
+.env.*
+.dev.vars*
+*.sqlite*

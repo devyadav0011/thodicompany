@@ -1,0 +1,1 @@
+{"name":"thodi-company","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"npm run build && node --test test/*.test.mjs","dev":"node scripts/preview.mjs"}}
