@@ -14,7 +14,7 @@ const homeMeta={
 };
 const gamesMeta={
  title:'Free Two-Player Browser Games With Chat | Thodi Company',
- description:'Browse '+catalog.length+' multiplayer browser games, including Connect Four, Chess, and word puzzles. Match with another adult and play while you chat, with no download or account.',
+ description:'Browse '+catalog.length+' multiplayer browser games, including Connect Four, Mini Checkers, and word puzzles. Match with another adult and play while you chat, with no download or account.',
 };
 const homeAnswers=questions('How Thodi Company works',[
  ['What is Thodi Company?','Thodi Company is a free browser-based hangout for adults who want a little company. Start a one-to-one text chat with a random person or share a game. There is no camera, microphone, or countdown.'],
