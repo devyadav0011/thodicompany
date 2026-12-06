@@ -1,1 +1,1 @@
-{"name":"thodi-company","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"npm run build && node --test test/*.test.mjs","dev":"node scripts/preview.mjs"}}
+{"name":"thodi-company","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"npm run build && node --test test/*.test.mjs","dev":"node scripts/preview.mjs"},"engines":{"node":"24.x"},"dependencies":{"@vercel/functions":"3.12.1","pg":"8.23.1"}}

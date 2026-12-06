@@ -6,3 +6,6 @@ dist/
 .env.*
 .dev.vars*
 *.sqlite*
+
+node_modules/
+.vercel/
