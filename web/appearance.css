@@ -51,7 +51,7 @@
 }
 [data-mode=dark] .card.peach{background:#39282f}
 [data-mode=dark] .card.mint{background:#21322e}
-[data-mode=dark] :is(.arcade-icon,.tile,.logo>span:first-child){background:var(--dark-surface)}
+[data-mode=dark] :is(.arcade-icon,.tile){background:var(--dark-surface)}
 [data-mode=dark] :is(.section-top>p,.card p:not(.tag),.card .tag,.arcade-card-description,.note p:last-child,.pilot-hint,.local-settings,.status,.panel-info,.room-minor,.optional-games summary,footer){color:var(--dark-subtle)}
 [data-mode=dark] :is(.kicker,.light){color:var(--dark-accent)}
 [data-mode=dark] footer{border-color:var(--dark-border)}
