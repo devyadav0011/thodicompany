@@ -60,17 +60,16 @@ function renderPublicPage(html,{meta,path,answers,schema}){
   .replace(/<\/main>/,()=>answers+'</main>')
   .replace('<span>Made for quiet days.</span>','<span><a href="#how-it-works">How it works</a> · <a href="/games">Games</a></span>');
 }
-const baseHtml=assets['/index.html'][1];
+const baseHtml=assets['/index.html'][1].replace('id="arcade-count">20+ games','id="arcade-count">'+catalog.length+' games');
 assets['/index.html'][1]=renderPublicPage(baseHtml,{meta:homeMeta,path:'',answers:homeAnswers,schema:homeSchema});
 assets['/games']=['text/html; charset=utf-8',renderPublicPage(baseHtml
  .replace('<body>','<body class="games-page">')
  .replace(/<h1>(.*?)<\/h1>/,'<h2>$1</h2>')
- .replace('<h2 id="arcade-title">Pick a game to play together.</h2>','<h1 id="arcade-title">Free Two-Player Browser Games</h1>')
- .replace('id="arcade-count">20+ games','id="arcade-count">'+catalog.length+' games'),
+ .replace('<h2 id="arcade-title">Pick a game to play together.</h2>','<h1 id="arcade-title">Free Two-Player Browser Games</h1>'),
  {meta:gamesMeta,path:'games',answers:gamesAnswers+gameGuide,schema:gamesSchema}
 )];
 assets['/style.css'][1]+='\n.thodi-answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}.thodi-answer-grid article,.thodi-answer-grid details{border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:1rem;padding:1rem}.thodi-answer-grid h3{margin-bottom:.25rem}.thodi-answer-grid summary{cursor:pointer;font-weight:700}.thodi-answer-grid ul{padding-inline-start:1.2rem}.thodi-answer-grid li+li{margin-top:.45rem}.thodi-answers a,footer a{text-decoration:underline;text-underline-offset:.15em}\n';
-const engines=['board','puzzles','duels'].map(name=>[
+const engines=['board','puzzles','duels','extras'].map(name=>[
  'const '+name+'=(()=>{',
  readFileSync('worker/games/'+name+'.mjs','utf8').replace(/^export /gm,''),
  'return '+name+';})();',

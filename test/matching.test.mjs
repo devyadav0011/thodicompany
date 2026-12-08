@@ -68,10 +68,10 @@ test('cancels queue, rejects same device and never allocates one person twice',a
  assert.equal(pair.id,results.find(r=>r.body.room).body.room.id);
 });
 
-test('all 21 game types are playable in random chat with consensual invites',async()=>{
+test('all 25 game types are playable in random chat with consensual invites',async()=>{
  const {catalog}=await import('../worker/games/index.mjs');
- assert.equal(catalog.length,21);
- assert.equal(new Set(catalog.map(x=>x.id)).size,21);
+ assert.equal(catalog.length,25);
+ assert.equal(new Set(catalog.map(x=>x.id)).size,25);
  const c=setup(),a=c(),b=c(),observer=c(),id=await connect(a,b);
  assert.equal((await a.op(id,'chat','Pick any game!')).status,200);
  assert.equal((await observer.op(id,'arc-invite','ttt')).status,401);
@@ -110,4 +110,27 @@ test('Connect Four synchronizes winning moves and rematch while both players kee
  const rematch=(await b.op(id,'next')).body;
  assert.equal(rematch.game.arcade.complete,false);
  assert.equal(rematch.messages.length,2);
+});
+
+test('Number Hunt shares each move with both players and keeps chat available through rematch',async()=>{
+ const c=setup(),a=c(),b=c(),id=await connect(a,b);
+ assert.equal((await a.op(id,'arc-invite','number-hunt')).status,200);
+ assert.equal((await b.op(id,'arc-accept','number-hunt')).status,200);
+ assert.equal((await b.op(id,'chat','Let’s narrow it down.')).status,200);
+ let p=a,q=b,finished=false;
+ for(let n=0;n<7;n++){
+   const before=(await p.get(id)).body.game.arcade;
+   const [,lo,hi]=before.detail.match(/(\d+)–(\d+)/);
+   const guess=String(Math.floor((Number(lo)+Number(hi))/2));
+   assert.equal((await q.op(id,'arc-move',guess)).status,409);
+   const moved=await p.op(id,'arc-move',guess);
+   assert.equal(moved.status,200);
+   const shared=(await q.get(id)).body.game.arcade;
+   assert.equal(moved.body.game.arcade.detail,shared.detail);
+   if(shared.complete){finished=true;break;}
+   [p,q]=[q,p];
+ }
+ assert.equal(finished,true);
+ assert.equal((await a.get(id)).body.messages[0].text,'Let’s narrow it down.');
+ assert.equal((await b.op(id,'next')).body.game.arcade.complete,false);
 });
