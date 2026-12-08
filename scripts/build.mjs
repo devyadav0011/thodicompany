@@ -1,7 +1,7 @@
 import {catalog} from '../worker/games/index.mjs';
 import {readFileSync,mkdirSync,writeFileSync,rmSync,copyFileSync,cpSync,existsSync} from 'node:fs';
 const assets={};
-for(const [name,type] of [['index.html','text/html'],['style.css','text/css'],['appearance.css','text/css'],['appearance.js','text/javascript'],['app.js','text/javascript'],['live.js','text/javascript'],['pilot.js','text/javascript'],['arcade.js','text/javascript'],['metrics.js','text/javascript']])
+for(const [name,type] of [['index.html','text/html'],['thodi-mark.svg','image/svg+xml'],['style.css','text/css'],['appearance.css','text/css'],['appearance.js','text/javascript'],['app.js','text/javascript'],['live.js','text/javascript'],['pilot.js','text/javascript'],['arcade.js','text/javascript'],['metrics.js','text/javascript']])
  assets['/'+name]=[type+'; charset=utf-8',readFileSync('web/'+name,'utf8')];
 assets['/catalog.js']=['text/javascript; charset=utf-8','const multiplayerCatalog='+JSON.stringify(catalog)+';'];
 const siteRoot='https://thodi-company.feistyboard32.chatgpt.site/';
