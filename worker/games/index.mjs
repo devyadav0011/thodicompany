@@ -1,8 +1,9 @@
 import {board} from './board.mjs';
 import {puzzles} from './puzzles.mjs';
 import {duels} from './duels.mjs';
+import {extras} from './extras.mjs';
 
-export const arcade = Object.freeze(Object.assign(Object.create(null),board,puzzles,duels));
+export const arcade = Object.freeze(Object.assign(Object.create(null),board,puzzles,duels,extras));
 const classics = {
  ttt:{title:'Tic-Tac-Toe',category:'Board & Strategy',icon:'✕',description:'Claim three squares in a row.'},
  rps:{title:'Rock Paper Scissors',category:'Quick Duels',icon:'✊',description:'Make a hidden pick, then reveal together.'},
